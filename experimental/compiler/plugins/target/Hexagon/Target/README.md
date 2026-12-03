@@ -32,3 +32,8 @@ LLVM IR and bitcode and the optimized `*.opt.ll` and `*.opt.bc`.
 limit in bytes (12 KiB by default, zero to disable). LLVM measures the
 frame after register allocation, including spills. Frames of callers and
 callees can still exceed the DSP stack when added together.
+
+The serializer copies the HVX, HMX, thread-count and VTCM requirements from
+`#iree_hexagon.dispatch_resources` on each export. A missing annotation
+leaves the resources-valid flag clear. The export's pipeline layout supplies
+the read-only mask for the first 64 bindings.
